@@ -26,6 +26,19 @@ their provider key. Client and refresh secrets stay on the host. The retired
 first-party relay is unsupported. Generic token providers receive their stored
 secret record. See [the current distribution guide](docs/npm-distribution.md).
 
+## Try it in a project
+
+Enable the plugin and attach its project credential, then run this example in an OrgSDK action.
+
+```typescript
+// Check which account is connected before posting to X.
+const user = await twitter.getUser({});
+
+return user.username;
+```
+
+The result is the connected account’s username.
+
 ## Historical author-source and hosted-catalogue reference
 
 The material below preserves the original extraction and legacy authoring

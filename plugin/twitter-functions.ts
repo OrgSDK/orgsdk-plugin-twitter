@@ -99,7 +99,10 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Get current user",
-					code: "const user = await twitter.getUser();\nconsole.log(`Posting as @${user.username}`);",
+					code: `// Check which account can post through this connection.
+const user = await twitter.getUser({});
+
+return user.username;`,
 				},
 			],
 		},
@@ -194,13 +197,23 @@ export const safeFunctions: SafeFunction[] = [
 			examples: [
 				{
 					title: "Post a simple tweet",
-					code: 'const tweet = await twitter.createTweet({ text: "Hello from Quokly!" });',
+					code: `// Publish this message on the connected X account.
+return await twitter.createTweet({
+  text: "Our workshop is open on Saturday.",
+});`,
 				},
 				{
 					title: "Create a thread",
-					code: `const t1 = await twitter.createTweet({ text: "🧵 Thread: Why source transparency matters in AI research" });
-const t2 = await twitter.createTweet({ text: "1/ Most AI tools give you answers without showing their work. That's a problem.", replyToId: t1.id });
-const t3 = await twitter.createTweet({ text: "2/ Quokly shows you every source, classifies trust, and gives confidence scores.", replyToId: t2.id });`,
+					code: `// Publish the opening message on the connected X account.
+const opening = await twitter.createTweet({
+  text: "Two details for Saturday’s workshop.",
+});
+
+// Publish the second message as a reply to the first.
+return await twitter.createTweet({
+  text: "Doors open at 10 am. Bring a notebook.",
+  replyToId: opening.id,
+});`,
 				},
 			],
 		},
@@ -274,14 +287,12 @@ const t3 = await twitter.createTweet({ text: "2/ Quokly shows you every source, 
 			examples: [
 				{
 					title: "Post a research insight thread",
-					code: `const thread = await twitter.createThread({
+					code: `// Publish these messages in order as one thread on the connected account.
+return await twitter.createThread({
   tweets: [
-    "🧵 3 things I learned building an AI research tool for Australian startups",
-    "1/ Most founders don't verify AI sources. They trust the output blindly.",
-    "2/ Confidence scoring changes how you use AI. When the model says '45% confident', you double-check.",
-    "3/ Source classification (peer-reviewed vs blog vs social) is table stakes.",
-    "We built Quokly to solve all three → https://quokly.com.au"
-  ]
+    "Two things we learned from our workshop survey.",
+    "Readers asked for shorter examples and a checklist to take home.",
+  ],
 });`,
 				},
 			],
