@@ -43,24 +43,10 @@ Required scopes: `tweet.read`, `tweet.write`, `users.read`, `offline.access`.
 ## Using it in a workflow
 
 ```typescript
-const me = await getUser();
+// Check which account is connected before posting to X.
+const user = await twitter.getUser({});
 
-const tweet = await createTweet({ text: "We just shipped agent goals 🎯" });
-
-// A reply in the same thread
-await createTweet({
-  text: "Thread 🧵 1/3 — what's new…",
-  replyToId: tweet.id,
-});
-
-// Or post a whole thread at once
-await createThread({
-  tweets: [
-    "Three things we learned shipping agent iteration tracking:",
-    "1. Agents need durable goals, not just prompts.",
-    "2. Confidence scoring prevents noise from masking real wins.",
-  ],
-});
+return user.username;
 ```
 
 ## Notes

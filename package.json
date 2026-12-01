@@ -1,6 +1,6 @@
 {
 	"name": "@orgsdk/plugin-twitter",
-	"version": "1.0.3",
+	"version": "1.0.4",
 	"description": "Twitter/X posting and analytics: tweets, threads, engagement metrics",
 	"type": "module",
 	"private": true,
